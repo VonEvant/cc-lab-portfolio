@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gotta Catch ’em All | Morse Zhang</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="site-name" href="../index.html">Morse Zhang</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../notes.html">Lab Notes</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container page-content">
+    <p class="project-meta">Week 09 · Class exercise</p>
+    <h1>Gotta Catch ’em All</h1>
+    <p class="project-description">Two fish follow different rules: one dodges the net, and the other bends the water when caught.</p>
+    <div class="stage" data-label="Gotta Catch ’em All interactive sketch" style="--ratio:600 / 400; --canvas-width:600px">
+      <div class="sketch-status" role="status">Loading sketch...</div>
+    </div>
+    <div class="player-bar"><span>600 × 400 · p5.js</span><button type="button" data-pause disabled aria-pressed="false">Pause</button></div>
+    <p id="how-to" class="how-to">Move the net and click or tap near a fish to catch it.</p>
+    <details class="keyboard-note" hidden>
+      <summary>Keyboard controls</summary>
+      <p>Tab to the sketch and use the arrow keys to move. Space or Enter works like a press.</p>
+    </details>
+    <a class="source-link" href="../sketches/fish.js">View sketch code</a>
+    <p><a href="../notes.html">Back to Lab Notes</a></p>
+  </main>
+  <footer class="container"><p>Critical Computation Lab · Parsons · Fall 2026</p></footer>
+  <script src="../vendor/p5.min.js"></script>
+  <script src="../sketches/fish.js"></script>
+  <script src="../assets/player.js"></script>
+</body>
+</html>

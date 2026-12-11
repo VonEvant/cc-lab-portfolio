@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #edf4ff;
+  font-family: "JetBrains Mono", monospace;
+
+  /* Small star dots over a deep blue background. */
+ background-color: #070913;
+
+background-image:
+  /* Small stars */
+  radial-gradient(circle, #ffffff65 1px, transparent 2px),
+  radial-gradient(circle, #a9d9ff45 1px, transparent 2px),
+
+  /* Blue-purple glow in the upper left */
+  radial-gradient(ellipse at 15% 10%, #29215e, transparent 55%),
+
+  /* Teal glow on the right */
+  radial-gradient(ellipse at 90% 40%, #123d50, transparent 48%),
+
+  /* Dark base */
+  linear-gradient(#121a36, #070913 75%, #050509);
+
+background-size: 61px 79px, 97px 121px, 100% 100%, 100% 100%, 100% 100%;
+background-position: 12px 18px, 35px 49px, center, center, center;
+background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+}
+
+header {
+  padding: 24px;
+}
+
+a {
+  color: #d7ecff;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: #70e4f2;
+}
+
+.preview {
+  width: 90%;
+  max-width: 760px;
+  margin: 12px auto 0;
+  padding-bottom: 40px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: normal;
+}
+
+p {
+  margin: 0 auto 22px;
+  color: #b8c9e0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#sketch {
+  margin: 0 auto;
+}
+
+#sketch canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 auto;
+  outline: 1px solid #67809a;
+}
+
+.code-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 14px;
+  border: 1px solid #67809a;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.code-link[hidden] {
+  display: none;
+}

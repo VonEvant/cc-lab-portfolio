@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work | Morse Zhang</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: white;
+      font-family: monospace;
+      background-color: #050505;
+      background-image:
+        radial-gradient(circle, #ffffff70 1px, transparent 2px),
+        radial-gradient(circle, #8dbbff55 1px, transparent 2px),
+        linear-gradient(#10234b, #050505);
+      background-size: 57px 71px, 89px 113px, 100% 100%;
+      background-position: 12px 18px, 37px 49px, 0 0;
+      background-repeat: repeat, repeat, no-repeat;
+    }
+
+    header {
+      padding: 24px;
+    }
+
+    a {
+      color: #d7ecff;
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: #70e4f2;
+    }
+
+    .star-map {
+      position: relative;
+      max-width: 960px;
+      height: 82vh;
+      min-height: 520px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 30px;
+      font-weight: normal;
+    }
+
+    .star {
+      position: absolute;
+      left: 50%;
+      width: 110px;
+      padding: 8px 0;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+
+    .star span {
+      display: block;
+      font-size: 36px;
+      line-height: 1;
+      text-shadow: 0 0 14px #75baff;
+      animation: twinkle 3s infinite alternate;
+      animation-delay: inherit;
+    }
+
+    .star small {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    .star:hover span,
+    .star:focus-visible span {
+      animation: none;
+      text-shadow: 0 0 20px #70e4f2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .star span {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a href="./index.html">← Home</a>
+  </header>
+
+  <main class="star-map">
+    <h1>My Work</h1>
+
+    <a class="star" href="./test.html?project=shore"
+       style="left: 22%; top: 30%; animation-delay: 0s;">
+      <span aria-hidden="true">✦</span>
+      <small>Under the Palms</small>
+    </a>
+
+    <a class="star" href="./test.html?project=face"
+       style="left: 55%; top: 23%; animation-delay: 1s;">
+      <span aria-hidden="true">✦</span>
+      <small>Face Generator</small>
+    </a>
+
+    <a class="star" href="./test.html?project=clock"
+       style="left: 80%; top: 37%; animation-delay: 2s;">
+      <span aria-hidden="true">✦</span>
+      <small>Five More Minutes</small>
+    </a>
+
+    <a class="star" href="./test.html?project=tourist"
+       style="left: 36%; top: 48%; animation-delay: 0.5s;">
+      <span aria-hidden="true">✦</span>
+      <small>Alien Tourist</small>
+    </a>
+
+    <a class="star" href="./test.html?project=worm"
+       style="left: 69%; top: 60%; animation-delay: 1.5s;">
+      <span aria-hidden="true">✦</span>
+      <small>Gummy Worm</small>
+    </a>
+
+    <a class="star" href="./test.html?project=music"
+       style="left: 23%; top: 73%; animation-delay: 2.5s;">
+      <span aria-hidden="true">✦</span>
+      <small>A Week of Listening</small>
+    </a>
+
+    <a class="star" href="./test.html?project=emotions"
+       style="left: 72%; top: 83%; animation-delay: 0.8s;">
+      <span aria-hidden="true">✦</span>
+      <small>Bad Emotions</small>
+    </a>
+  </main>
+</body>
+</html>

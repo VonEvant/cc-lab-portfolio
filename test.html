@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Preview | Morse Zhang</title>
+
+  <!-- Alien Tourist loads its original images from projects/. -->
+  <base href="./projects/">
+<link rel="stylesheet" href="../test.css">
+</head>
+
+<body>
+  <header>
+    <a class="back-link" href="../work.html">← My Work</a>
+  </header>
+
+  <main class="preview">
+    <h1 id="project-title">Project Preview</h1>
+    <p id="instructions" role="status">Loading sketch…</p>
+
+    <div id="sketch"></div>
+
+    <a id="code-link" class="code-link" hidden>View Code</a>
+  </main>
+
+  <script src="../vendor/p5-2.4.0.min.js"></script>
+
+  <script>
+    const projects = {
+      shore: [
+        "Under the Palms",
+        "Watch the palm leaves sway along the shore."
+      ],
+      face: [
+        "Face Generator",
+        "Press and drag away from the center."
+      ],
+      clock: [
+        "Five More Minutes",
+        "Click the black canvas to show the time."
+      ],
+      tourist: [
+        "Alien Tourist",
+        "Move the pointer to guide the alien. Press to change the background."
+      ],
+      worm: [
+        "Gummy Worm",
+        "Press and hold the canvas to speed up the waves."
+      ],
+      music: [
+        "A Week of Listening",
+        "Start at the top and read the groups clockwise."
+      ],
+      emotions: [
+        "Bad Emotions",
+        "Click START inside the canvas. Move to aim and click to shoot."
+      ]
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("project") || "shore";
+    const instructions = document.getElementById("instructions");
+
+    window.addEventListener("load", function () {
+      if (!Object.keys(projects).includes(name)) {
+        instructions.textContent = "Go back to My Work and choose a star.";
+        return;
+      }
+
+      if (typeof p5 === "undefined") {
+        instructions.textContent = "Could not find vendor/p5-2.4.0.min.js.";
+        return;
+      }
+
+      const project = projects[name];
+      const file = "../sketches/" + name + ".js";
+      const script = document.createElement("script");
+
+      document.getElementById("project-title").textContent = project[0];
+      document.title = project[0] + " | Morse Zhang";
+      script.src = file;
+
+      script.onload = function () {
+        const originalSetup = window.setup;
+
+        window.setup = async function () {
+          try {
+            await originalSetup();
+
+            const canvas = document.querySelector("canvas.p5Canvas");
+            document.getElementById("sketch").appendChild(canvas);
+
+            instructions.textContent = project[1];
+
+            const codeLink = document.getElementById("code-link");
+            codeLink.href = file;
+            codeLink.hidden = false;
+          } catch (error) {
+            instructions.textContent = "The sketch or its images could not load.";
+            console.error(error);
+          }
+        };
+
+        new p5();
+      };
+
+      script.onerror = function () {
+        instructions.textContent = "Could not find sketches/" + name + ".js.";
+      };
+
+      document.body.appendChild(script);
+    });
+  </script>
+</body>
+</html>
